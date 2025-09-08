@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Event - Complete Booking Experience</title>
+    
+    <!-- External Libraries -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,98.7,100;1,98.7,100&family=League+Spartan:wght@100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    <!-- Add these script tags to your book-event.html -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.3/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <link rel="stylesheet" href="booking-styles.css">
+</head>
+<body>
+    <!-- Header Navigation -->
+    <nav class="booking-nav">
+        <div class="nav-container">
+            <button class="back-btn" onclick="goBack()">
+                <i class="fas fa-arrow-left"></i> Back to Events
+            </button>
+            <div class="booking-progress">
+                <div class="step active" id="step1">
+                    <span class="step-number">1</span>
+                    <span class="step-label">Event Details</span>
+                </div>
+                <div class="step" id="step2">
+                    <span class="step-number">2</span>
+                    <span class="step-label">Tickets & Food</span>
+                </div>
+                <div class="step" id="step3">
+                    <span class="step-number">3</span>
+                    <span class="step-label">Your Details</span>
+                </div>
+                <div class="step" id="step4">
+                    <span class="step-number">4</span>
+                    <span class="step-label">Payment</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="booking-container">
+        <!-- Left Column - Event Details & Selection -->
+        <div class="main-content">
+            
+            <!-- Event Information Section -->
+            <section class="event-showcase">
+                <div class="event-poster-container">
+                    <img id="eventPoster" src="" alt="Event Poster" class="event-poster">
+                    <div class="event-badges">
+                        <span id="eventType" class="event-type-badge"></span>
+                        <span id="eventStatus" class="event-status-badge"></span>
+                    </div>
+                </div>
+                
+                <div class="event-details">
+                    <h1 id="eventTitle" class="event-title"></h1>
+                    <div class="event-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-calendar"></i>
+                            <span id="eventDateTime"></span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span id="eventVenue"></span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-clock"></i>
+                            <span id="eventDuration"></span>
+                        </div>
+                    </div>
+                    
+                    <!-- Artist Information -->
+                    <div class="artist-section" id="artistSection">
+                        <h3>Artists & Performers</h3>
+                        <div class="main-artist" id="mainArtist">
+                            <!-- Main artist details will be populated -->
+                        </div>
+                        <div class="supporting-artists" id="supportingArtists">
+                            <!-- Supporting artists will be populated -->
+                        </div>
+                    </div>
+                    
+                    <!-- Event Description -->
+                    <div class="event-description">
+                        <h3>About This Event</h3>
+                        <p id="eventDescriptionText"></p>
+                    </div>
+                    
+                    <!-- Amenities -->
+                    <div class="amenities-section" id="amenitiesSection">
+                        <h3>Event Amenities</h3>
+                        <div id="amenitiesList" class="amenities-grid">
+                            <!-- Amenities will be populated -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Ticket Selection Section -->
+            <section class="ticket-selection">
+                <h2><i class="fas fa-ticket-alt"></i> Select Your Tickets</h2>
+                <div id="ticketOptions" class="ticket-options">
+                    <!-- Ticket types will be populated dynamically -->
+                </div>
+            </section>
+
+            <!-- Catering Selection Section -->
+            <section class="catering-selection" id="cateringSection">
+                <h2><i class="fas fa-utensils"></i> Food & Catering Menu</h2>
+                <p class="section-description">Enhance your event experience with our premium catering options</p>
+                
+                <div class="catering-info" id="cateringInfo">
+                    <!-- Catering settings info -->
+                </div>
+                
+                <div id="cateringMenu" class="catering-menu">
+                    <!-- Catering categories will be populated -->
+                </div>
+            </section>
+
+            <!-- Customer Information Section -->
+            <section class="customer-info">
+                <h2><i class="fas fa-user"></i> Your Information</h2>
+                <form id="customerForm" class="customer-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <!-- <label for="firstName">First Name *</label> -->
+                            <input placeholder="First name" type="text" id="firstName" required>
+                        </div>
+                        <div class="form-group">
+                            <!-- <label for="lastName">Last Name *</label> -->
+                            <input placeholder="Last name" type="text" id="lastName" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <!-- <label for="email">Email Address *</label> -->
+                            <input placeholder="Email Address" type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <!-- <label for="phone">Phone Number *</label> -->
+                            <input placeholder="Phone Number" type="tel" id="phone" required pattern="[0-9]{10}">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <!-- <label for="age">Age</label> -->
+                            <select id="age">
+                                <option value="">Select Age</option>
+                                <option value="18-25">18-25</option>
+                                <option value="26-35">26-35</option>
+                                <option value="36-45">36-45</option>
+                                <option value="46+">46+</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <!-- <label for="city">City</label> -->
+                            <input type="text" id="city" placeholder="Your City">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="newsletter"> 
+                            Send me updates about upcoming events
+                        </label>
+                    </div>
+                </form>
+            </section>
+        </div>
+
+        <!-- Right Column - Booking Summary -->
+        <div class="booking-sidebar">
+            <div class="booking-summary">
+                <h3>Booking Summary</h3>
+                
+                <!-- Selected Items Display -->
+                <div class="summary-section">
+                    <h4>Tickets</h4>
+                    <div id="ticketSummary" class="summary-items">
+                        <p class="empty-state">No tickets selected</p>
+                    </div>
+                </div>
+                
+                <div class="summary-section" id="cateringSummarySection">
+                    <h4>Food & Catering</h4>
+                    <div id="cateringSummary" class="summary-items">
+                        <p class="empty-state">No catering selected</p>
+                    </div>
+                </div>
+                
+                <!-- Pricing Breakdown -->
+                <div class="pricing-breakdown">
+                    <div class="price-item">
+                        <span>Tickets Subtotal:</span>
+                        <span id="ticketsSubtotal">₹0</span>
+                    </div>
+                    <div class="price-item">
+                        <span>Catering Subtotal:</span>
+                        <span id="cateringSubtotal">₹0</span>
+                    </div>
+                    <div class="price-item discount" id="discountRow" style="display: none;">
+                        <span>Early Bird Discount:</span>
+                        <span id="discountAmount">-₹0</span>
+                    </div>
+                    <div class="price-item taxes">
+                        <span>Convenience Fee (3%):</span>
+                        <span id="convenienceFee">₹0</span>
+                    </div>
+                    <hr>
+                    <div class="total-amount">
+                        <span>Total Amount:</span>
+                        <span id="totalAmount">₹0</span>
+                    </div>
+                </div>
+                
+                <!-- Action Buttons -->
+                <div class="booking-actions">
+                    <button id="proceedBtn" class="proceed-btn" onclick="proceedToPayment()" disabled>
+                        <i class="fas fa-credit-card"></i>
+                        Proceed to Payment
+                    </button>
+                </div>
+                
+                <!-- Security Notice -->
+                <div class="security-notice">
+                    <i class="fas fa-shield-alt"></i>
+                    <p>Your payment information is secured with 256-bit SSL encryption</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p id="loadingText">Loading event details...</p>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <!-- Success Modal with Enhanced Warning -->
+<!-- Success Modal with Fixed Sizing and Scrolling -->
+<div id="successModal" class="modal">
+    <div class="modal-content success-modal">
+        <div class="success-header">
+            <i class="fas fa-check-circle"></i>
+            <h2>Booking Confirmed!</h2>
+        </div>
+        
+        <!-- Important Download Warning -->
+        <div class="download-warning">
+            <h3>
+                <i class="fas fa-exclamation-triangle"></i>
+                IMPORTANT: Download or Screenshot Your Ticket
+            </h3>
+            <p>
+                <strong>Please download your ticket immediately!</strong><br>
+                You must present this ticket with the QR code at the venue entrance.<br>
+                Entry may be denied without the downloaded ticket.
+            </p>
+        </div>
+        
+        <div class="ticket-preview">
+            <h3>Your Digital Ticket</h3>
+            <div class="ticket-info">
+                <p><strong>Booking ID:</strong> <span id="confirmBookingId"></span></p>
+                <p><strong>Event:</strong> <span id="confirmEventTitle"></span></p>
+                <p><strong>Date:</strong> <span id="confirmEventDate"></span></p>
+                <p><strong>Venue:</strong> <span id="confirmVenue"></span></p>
+            </div>
+            
+            <div id="qrCodeContainer" class="qr-code-container"></div>
+            <p style="font-size: 12px; color: #666; margin-top: 5px;">
+                Show this QR code at the venue entrance
+            </p>
+        </div>
+        
+        <div class="modal-actions">
+            <button onclick="downloadTicket()" class="download-btn">
+                <i class="fas fa-download"></i> Download PDF Ticket
+            </button>
+            <button onclick="shareTicket()" class="share-btn">
+                <i class="fas fa-share"></i> Share Ticket
+            </button>
+            <button onclick="closeModal()" class="close-btn">
+                Continue
+            </button>
+        </div>
+        
+        <!-- Additional Instructions -->
+        <div class="additional-info">
+            <p>
+                <i class="fas fa-info-circle"></i>
+                Payment Received! Please ensure you have downloaded the ticket before leaving this page.
+            </p>
+        </div>
+    </div>
+</div>
+<style>
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 10000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 5% auto;
+    padding: 30px;
+    border: none;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    animation: slideIn 0.3s ease;
+}
+
+.success-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.success-header i {
+    font-size: 48px;
+    color: #28a745;
+    margin-bottom: 10px;
+}
+
+.success-header h2 {
+    color: #2c3e50;
+    margin: 0;
+    font-size: 24px;
+}
+
+.ticket-preview {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.ticket-info {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    margin: 15px 0;
+    text-align: left;
+}
+
+.ticket-info p {
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+.qr-code-container {
+    margin: 15px 0;
+    display: flex;
+    justify-content: center;
+}
+
+.modal-actions {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.download-warning {
+    animation: pulse 2s infinite;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideIn {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+}
+
+.download-btn:hover {
+    background: #218838 !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.share-btn:hover {
+    background: #138496 !important;
+    transform: translateY(-1px);
+}
+
+.close-btn:hover {
+    background: #5a6268 !important;
+    transform: translateY(-1px);
+}
+
+button {
+    transition: all 0.2s ease;
+}
+</style>
+    <footer>
+        <div class="f-content">
+        <img src="image-removebg-preview.png" alt="">
+        <img class="branding" src="spoonfeed events.png" alt="">
+    </div>
+    </footer>
+    <div class="our-site">
+    <a href="spoonfeed.shop">- www.spoonfeed.shop -</a>
+    </div>
+    <!-- Error Messages -->
+    <div id="errorContainer" class="error-container"></div>
+
+    <!-- Scripts -->
+    <script src="firebase-config-booking.js"></script>
+    <script src="booking-script.js"></script>
+</body>
+</html>

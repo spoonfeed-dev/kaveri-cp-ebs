@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaveri Sky Restaurant - Luxury Events & Venues</title>
+    <meta name="description" content="Experience luxury events and book premium venues at Kaveri Sky Restaurant. From intimate gatherings to grand celebrations.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=League+Spartan:wght@100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+    href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+    rel="stylesheet"
+/>
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="customer-styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-crown"></i>
+                <span>Kaveri Sky Restaurant</span>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#amenities" class="nav-link">Amenities</a>
+                <a href="#events" class="nav-link">Live Events</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+            <div class="nav-toggle" id="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-background">
+            <!-- You'll need to add a stunning hotel image here -->
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">Create Unforgettable <span class="highlight">Moments</span></h1>
+                <p class="hero-subtitle">Experience luxury events and premium venue bookings at the heart of elegance</p>
+            </div>
+            <div class="hero-buttons">
+                <a href="book-hall.html" class="btn btn-primary">
+                    <i class="fas fa-building"></i>
+                    <p>Book Halls for Your Event</p>
+                    <i id="arrow" class="ri-arrow-right-s-line"></i>
+                </a>
+                <button onclick="scrollToEvents()" class="btn btn-secondary">
+                    <i class="fas fa-calendar-star"></i>
+                    <p>Explore LIVE Events</p>
+                    <i id="arrow" class="ri-arrow-right-s-line"></i>
+                </button>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Live Events Section -->
+    <section id="events" class="events">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Live Events</h2>
+                <p class="section-subtitle">Book tickets for upcoming premium events</p>
+            </div>
+
+            <!-- Event Filters -->
+            <div class="event-filters">
+                <button class="filter-btn active" onclick="filterEvents('all')">All Events</button>
+                <button class="filter-btn" onclick="filterEvents('concert')">Concerts</button>
+                <button class="filter-btn" onclick="filterEvents('party')">Parties</button>
+                <button class="filter-btn" onclick="filterEvents('corporate')">Corporate</button>
+                <button class="filter-btn" onclick="filterEvents('wedding')">Weddings</button>
+            </div>
+
+            <!-- Events Grid -->
+            <div id="eventsGrid" class="events-grid">
+                <!-- Events will be loaded here dynamically -->
+                <div class="loading-events">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Loading amazing events...</p>
+                </div>
+            </div>
+
+            <!-- No Events State -->
+            <div id="noEvents" class="no-events" style="display: none;">
+                <i class="fas fa-calendar-times"></i>
+                <h3>No Events Currently</h3>
+                <p>Check back soon for exciting upcoming events!</p>
+            </div>
+        </div>
+    </section>
+
+       <!-- Amenities Section -->
+       <section id="amenities" class="amenities">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Our Premium Amenities</h2>
+                <p class="section-subtitle">World-class facilities for your perfect event</p>
+            </div>
+
+            <div class="amenities-grid">
+                <!-- Banquet Hall 1 -->
+                <div class="amenity-card">
+                    <div class="amenity-image">
+                        <div id="grand-hall" class="image-placeholder">
+                            <!-- <img src="hall1.jpg" alt=""> -->
+                            <!-- <i class="fas fa-utensils"></i>
+                            <p>Banquet Hall 1</p> -->
+                        </div>
+                    </div>
+                    <div class="amenity-content">
+                        <h3>Grand Banquet Hall</h3>
+                        <p>Elegant 150-guest capacity hall with premium interiors, perfect for weddings and formal events.</p>
+                        <div class="amenity-features">
+                            <span><i class="fas fa-users"></i> 150 Guests</span>
+                            <span><i class="fas fa-snowflake"></i> AC</span>
+                            <span><i class="fas fa-chair"></i> Seating</span>
+                            <span><i class="fas fa-music"></i> Sound System</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Banquet Hall 2 -->
+                <div class="amenity-card">
+                    <div class="amenity-image">
+                        <div id="royal-hall" class="image-placeholder">
+                            <!-- <i class="fas fa-glass-cheers"></i>
+                            <p>Banquet Hall 2</p> -->
+                        </div>
+                    </div>
+                    <div class="amenity-content">
+                        <h3>Royal Celebration Hall</h3>
+                        <p>Spacious 200-guest hall featuring modern amenities and a dedicated dance floor area.</p>
+                        <div class="amenity-features">
+                            <span><i class="fas fa-users"></i> 200 Guests</span>
+                            <span><i class="fas fa-snowflake"></i> AC</span>
+                            <span><i class="fas fa-music"></i> Dance Floor</span>
+                            <span><i class="fas fa-lightbulb"></i> LED Lighting</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Garden Area -->
+                <div class="amenity-card">
+                    <div class="amenity-image">
+                        <div id="garden-hall" class="image-placeholder">
+                            <!-- <i class="fas fa-tree"></i>
+                            <p>Garden Area</p> -->
+                        </div>
+                    </div>
+                    <div class="amenity-content">
+                        <h3>Enchanted Garden</h3>
+                        <p>Beautiful outdoor space for 300 guests with natural ambiance and starlit celebrations.</p>
+                        <div class="amenity-features">
+                            <span><i class="fas fa-users"></i> 300 Guests</span>
+                            <span><i class="fas fa-leaf"></i> Natural</span>
+                            <span><i class="fas fa-moon"></i> Open Sky</span>
+                            <span><i class="fas fa-camera"></i> Scenic</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Services -->
+                <div class="amenity-card">
+                    <div class="amenity-image">
+                        <div id="additional-service" class="image-placeholder">
+                            <!-- <i class="fas fa-concierge-bell"></i>
+                            <p>Premium Services</p> -->
+                        </div>
+                    </div>
+                    <div class="amenity-content">
+                        <h3>Premium Services</h3>
+                        <p>Comprehensive event services including catering, decoration, photography, and event planning.</p>
+                        <div class="amenity-features">
+                            <span><i class="fas fa-utensils"></i> Catering</span>
+                            <span><i class="fas fa-car"></i> Parking</span>
+                            <span><i class="fas fa-shield-alt"></i> Security</span>
+                            <span><i class="fas fa-star"></i> Decoration</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">About Kaveri Sky Restaurant</h2>
+                <p class="section-subtitle">Where luxury meets unforgettable experiences</p>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Excellence in Hospitality Since 1995</h3>
+                    <p>Kaveri Sky Restaurant has been the epitome of luxury and elegance for over 25 years. Our state-of-the-art facilities and impeccable service have made us the preferred choice for weddings, corporate events, and premium celebrations.</p>
+                    
+                    <div class="stats">
+                        <div class="stat-item">
+                            <h4>500+</h4>
+                            <p>Successful Events</p>
+                        </div>
+                        <div class="stat-item">
+                            <h4>25+</h4>
+                            <p>Years Experience</p>
+                        </div>
+                        <div class="stat-item">
+                            <h4>50,000+</h4>
+                            <p>Happy Guests</p>
+                        </div>
+                    </div>
+                </div>
+
+                    <div class="award-section">
+                    <div class="awards">
+                        <h4>Awards & Recognition</h4>
+                        <ul>
+                            <li><i class="fas fa-trophy"></i> Best Wedding Venue 2023</li>
+                            <li><i class="fas fa-star"></i> Excellence in Service Award</li>
+                            <li><i class="fas fa-medal"></i> Top Rated Event Destination</li>
+                        </ul>
+                    </div>
+                
+                <div class="about-image">
+                    <!-- Add a beautiful hotel image here -->
+                    <div id="award-image" class="image-placeholder">
+                        <!-- <i class="fas fa-hotel"></i>
+                        <p>Hotel Exterior Image</p> -->
+                    </div>
+                </div>
+            </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Get In Touch</h2>
+                <p class="section-subtitle">Let us help you create unforgettable moments</p>
+            </div>
+
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Location</h4>
+                            <p>123 Royal Avenue, City Center<br>Mumbai, Maharashtra 400001</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>+91 98765 43210<br>+91 87654 32109</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>info@grandroyalhotel.com<br>events@grandroyalhotel.com</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Hours</h4>
+                            <p>Mon - Sun: 9:00 AM - 11:00 PM<br>24/7 Event Support</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div id="for-name" class="form-group">
+                            <input type="text" id="name" required placeholder="Your Name">
+                        </div>
+                        <div id="for-surname" class="form-group">
+                            <input type="email" id="email" required placeholder="Your Email">
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" id="phone" placeholder="Your Phone">
+                        </div>
+                        <div class="form-group">
+                            <select id="inquiry">
+                                <option value="">Select Inquiry Type</option>
+                                <option value="venue">Venue Booking</option>
+                                <option value="event">Event Tickets</option>
+                                <option value="catering">Catering Services</option>
+                                <option value="general">General Inquiry</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="message" placeholder="Your Message" rows="4"></textarea>
+                        </div>
+                        <button id="form-submit" type="submit" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i>
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-brand">
+                        <i class="fas fa-crown"></i>
+                        <span>Kaveri Sky Restaurant</span>
+                    </div>
+                    <p>Creating unforgettable moments with luxury and elegance since 1995.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="venue-booking.html">Venue Booking</a></li>
+                        <li><a href="#events">Live Events</a></li>
+                        <li><a href="#amenities">Catering Services</a></li>
+                        <li><a href="#contact">Event Planning</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#amenities">Amenities</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +91 96914 65515</li>
+                        <li><i class="fas fa-envelope"></i> info@grandroyalhotel.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> DDM Road Korba, Chhattisgarh</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Kaveri Sky Restaurant. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+    <script src="firebase-config-customer.js"></script>
+    <script src="customer-script.js"></script>
+</body>
+</html>
